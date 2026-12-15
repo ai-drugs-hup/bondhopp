@@ -1,0 +1,7 @@
+metric,printed,half_unit,unit,source
+validity,98.60,0.005,percent of sampling attempts,CrossDocked2020 test-split comparison table (BondHopp row); weights/pretrain_crossdocked
+connectivity,98.43,0.005,percent of valid molecules,same row
+diversity_rdkit_pooled,70.98,0.005,percent (RDKit fingerprint; within-pocket pairs of all pockets pooled),same row
+SA,0.68,0.005,score from 0 to 1 (10 minus the SA score over 9),same row
+QED,0.54,0.005,score from 0 to 1,same row
+dock_vina,-7.92,0.005,kcal/mol (AutoDock Vina through this repository),same row; scored only from a first run docked with the Vina protocol (DOCK=1 runs about 10 000 dockings)

@@ -1,0 +1,25 @@
+# The weights are committed under weights/. The data of the archive (ARCHIVE.md) is copied into /data and is never committed.
+/data/
+
+# Outputs of training and of the reproduction scripts.
+/results/
+/reproduction_output/
+*.ckpt
+lightning_logs/
+
+# Local outputs of demo/BondHopp_demo.ipynb
+/pocket/
+/bondhopp_*.html
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Editor settings
+.vscode/
+.idea/

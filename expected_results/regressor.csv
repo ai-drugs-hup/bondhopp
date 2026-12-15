@@ -1,0 +1,5 @@
+metric,expected,tolerance,printed,half_unit,source
+mse,0.142013,0.00005,,,validation error recorded by the training run for this checkpoint (0.14201322); 563 compounds
+rmse,0.376846,0.00005,0.377,0.0005,sqrt of the same MSE
+r2,0.908128,0.00005,0.91,0.005,563 compounds
+spearman_r,0.951545,0.00005,0.952,0.0005,563 compounds

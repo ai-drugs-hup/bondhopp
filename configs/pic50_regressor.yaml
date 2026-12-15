@@ -1,0 +1,31 @@
+# pIC50 regressor: geometric vector perceptron on docked ligand poses plus 2,048-bit ECFP4 fingerprints.
+# Released weight: weights/pic50_regressor (epoch 170, step 12,141).
+#   data          train.csv (2,250) and test.csv (563, held-out validation split used for checkpoint selection); see ARCHIVE.md.
+#   evaluation    python pipelines/reward_model/gvp/evaluate_regressor.py \
+#                   --weights weights/pic50_regressor/bondhopp_pic50_regressor.pt \
+#                   --labels data/egfr_chembl/clean/test.csv \
+#                   --pose-dir data/egfr_5cav/redocked_poses \
+#                   --expected expected_results/regressor.csv
+# Launch from the repository root: scripts/train_pic50_regressor.sh
+train_csv: data/egfr_chembl/clean/train.csv
+test_csv: data/egfr_chembl/clean/test.csv
+sdf_dir: data/egfr_5cav/redocked_poses
+out_dir: results/pic50_regressor
+
+training:
+  batch_size: 32
+  num_workers: 4
+  lr: 3.0e-4
+  weight_decay: 1.0e-3
+  epochs: 250
+  early_stop_patience: 60
+
+model:
+  num_atom_types: 10
+  atom_embed_dim: 128
+  hidden_scalar: 256
+  hidden_vector: 64
+  num_layers: 4
+  attention: true
+  dropout: 0.1
+  use_ecfp: true

@@ -1,0 +1,57 @@
+# Reinforcement learning, phase 1: policy optimised against the pIC50 regressor in the 5CAV pocket.
+# Released weight: weights/rl_phase1_round100 (round 100, starting from weights/finetune_egfr5cav).
+# Advantage: size_std (per-atom-count z-score using a running reward buffer).
+# clash_frame: legacy reproduces the published training configuration; use `crystal` for crystal-frame clash scoring.
+# Launch from the repository root: scripts/train_rl_phase1.sh
+
+# --- Inputs ---
+ckpt: weights/finetune_egfr5cav/bondhopp_finetune_egfr5cav.pt
+protein_pdb: data/egfr_5cav/receptor/receptor.pdb
+arms_dir: data/egfr_5cav/rl_ligands_set_5cav
+reward_ckpt: weights/pic50_regressor/bondhopp_pic50_regressor.pt
+ad_cache: data/applicability_domain/train_ecfp4_scaffold_dedup_pic50.pkl
+size_csv: data/egfr_chembl/clean/train.csv
+out_root: results/rl_consistency_model
+
+# --- Size sampler ---
+n_min: 18
+n_max: 48
+seed: 0
+
+# --- RL training ---
+rounds: 150
+batch: 64
+update_batch: 16
+horizon: 100
+lr: 5.0e-05
+clip_range: 0.0005
+max_grad_norm: 10.0
+save_every: 50
+device: cuda:0
+
+# --- Advantage ---
+advantage: size_std
+adv_invalid: 2.0
+adv_ood: 1.0
+
+# --- Reward ---
+with_clash: true
+clash_frame: legacy
+pull_gate_s: 0.25
+pull_potency_quantile: 0.75
+pot_gate_w: 0.1
+beta: 3.0
+gamma: 2.0
+delta: 0.2
+conn_min: 0.9
+logp_max: null
+logp_span: 2.0
+
+# --- KL to the starting policy (off) ---
+kl_coef: 0.0
+kl_ref_ckpt: null
+kl_stride: 1
+kl_verify_rounds: 0
+
+# --- Sampler ---
+noise_to_next: false

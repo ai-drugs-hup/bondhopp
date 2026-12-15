@@ -1,0 +1,55 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below."
+title: >-
+  BondHopp: Pocket-Conditioned Joint Atom and Bond Consistency Models for 3D Ligand Design
+abstract: >-
+  Code accompanying the manuscript. A joint atom and bond consistency model generates a ligand's 3D
+  coordinates and its bond graph together inside a protein pocket, in a few sampling steps. The generator is
+  pretrained, fine-tuned on EGFR ligands in the 5CAV pocket, and steered by reinforcement learning against a
+  pIC50 regressor. The repository loads the released weights, reproduces the benchmark comparisons, the
+  regressor and the data split, and checks every output against committed reference values.
+type: software
+license: MIT
+repository-code: "https://github.com/ai-drugs-hup/bondhopp"
+keywords:
+  - structure-based drug design
+  - consistency model
+  - 3D molecule generation
+  - reinforcement learning
+  - EGFR
+  - pIC50 regression
+authors:
+  - family-names: Nguyen
+    given-names: Thanh Cong
+    email: cong.nt3@vinuni.edu.vn
+    orcid: "https://orcid.org/0000-0002-6247-8128"
+    affiliation: >-
+      Center for Environmental Intelligence, VinUniversity, Hanoi 10000, Vietnam
+  - family-names: Le
+    given-names: Thi Dung
+    email: ledung201185@gmail.com
+    affiliation: >-
+      Ho Chi Minh City Medical College, 529 Le Hong Phong Street, Phu Loi Ward, Ho Chi Minh City 70000, Vietnam
+  - family-names: Truong
+    given-names: Duc Toan
+    email: toan.truongduc@vlu.edu.vn
+    orcid: "https://orcid.org/0000-0001-5562-621X"
+    affiliation: >-
+      Laboratory for Chemical Computation and Modeling, Institute for Computational Science and Artificial
+      Intelligence, Van Lang University, Ho Chi Minh City 70000, Vietnam; Faculty of Applied Technology, Van Lang
+      School of Technology, Van Lang University, Ho Chi Minh City 70000, Vietnam
+  - family-names: Phan
+    given-names: Chi M.
+    email: C.Phan@curtin.edu.au
+    orcid: "https://orcid.org/0000-0002-1565-8193"
+    affiliation: >-
+      Discipline of Chemical Engineering, Western Australian School of Mines (WASM), Curtin University, Perth,
+      6102, Australia
+  - family-names: Do
+    given-names: Thi Mai Dung
+    email: dungdtm@hup.edu.vn
+    orcid: "https://orcid.org/0000-0003-3326-2464"
+    affiliation: >-
+      Faculty of Pharmaceutical Chemistry and Technology, Hanoi University of Pharmacy, Hanoi 10000, Vietnam;
+      Unit of Computation and AI Application Research, Faculty of Pharmaceutical Chemistry and Technology, Hanoi
+      University of Pharmacy, Hanoi 10000, Vietnam

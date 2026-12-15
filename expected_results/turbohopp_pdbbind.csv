@@ -1,0 +1,8 @@
+metric,printed,half_unit,unit,source
+validity,95.67,0.005,percent of sampling attempts,PDBBind test-split comparison table at 100 molecules per pocket (BondHopp row); weights/pretrain_pdbbind
+connectivity,97.70,0.005,percent of valid molecules,same row
+diversity_rdkit_perpocket,67.43,0.005,percent (RDKit fingerprint; mean over pockets of the within-pocket mean),same row
+SA,0.64,0.005,score from 0 to 1 (10 minus the SA score over 9),same row
+QED,0.61,0.005,score from 0 to 1,same row
+clash_vdw,0.23,0.005,share of molecules,text under the PDBBind table (steric clash rate as generated)
+dock_qvina2,-9.28,0.005,kcal/mol (QuickVina 2.1),same row; produced outside this repository (ARCHIVE.md)

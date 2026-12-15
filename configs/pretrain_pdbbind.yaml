@@ -1,0 +1,63 @@
+# Pretraining on PDBBind: joint atom and bond consistency model with an all-atom pocket.
+# Released weight: weights/pretrain_pdbbind (epoch 519, step 44,200).
+#   dataset       pdbbind_filtered_clean_recovered_allatom8 (10,807 / 611 / 138 train / val / test; see ARCHIVE.md).
+#   batch_size    128 global (32 per device across 4 devices).
+# Launch from the repository root: scripts/train_pretrain_pdbbind.sh
+result_dir: results/pretrain_pdbbind
+report_dir: $(result_dir)/consistency_model_training
+tmp_dir: $(result_dir)/tmp
+seed: 44
+devices: 4
+batch_size: 128
+accumulate_grad_batches: 1
+max_steps: 47600
+resume_from: auto
+num_workers: 8
+final_timesteps: 100
+check_val_every_n_epoch: 1
+checkpoint_every_n_epochs: 40
+
+model_config:
+  data_dir: data/processed
+  dataset_name: pdbbind_filtered_clean_recovered_allatom8
+  condition_on_fg: false
+  lr: 0.0005
+  num_layers: 6
+  joint_features: 128
+  hidden_features: 256
+  ligand_features: 10
+  protein_features: 10
+  edge_cutoff: [null, 5, 5]
+  attention: false
+
+lit_cm_config:
+  initial_ema_decay_rate: 0.95
+  student_model_ema_decay_rate: 0.999943
+  betas: [0.9, 0.995]
+  sigma_min: 0.002
+  sigma_max: 80.0
+  rho: 7.0
+  sigma_data: 0.5
+  initial_timesteps: 10
+  lr_patience: 100
+  lr_cooldown: 100
+  eval_sampling_steps: 10
+  eval_max_batches: 2
+  analyse_every_n_epochs: 0
+  dist_loss_weight: 0.0
+  dist_tau: 2.0
+  dist_loss_mode: symmetric
+  use_ict: true
+  huber_c: 0.1
+  p_mean: -1.1
+  p_std: 2.0
+  predict_bonds: true
+  num_bond_classes: 5
+  bond_loss_weight: 0.1
+  bond_none_weight: 0.2
+  bond_input: false
+  bond_sigma_beta: 1.0
+  bond_consistency_weight: 1.0
+  clash_loss_weight: 0.0
+  clash_scale: 0.75
+  allatom_pocket_store: ''

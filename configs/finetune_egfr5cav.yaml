@@ -1,0 +1,63 @@
+# Fine-tuning of the PDBBind-pretrained generator on EGFR ligands docked into the 5CAV pocket.
+# Released weight: weights/finetune_egfr5cav (epoch 499, step 12,000).
+#   pretrained    weights/pretrain_pdbbind (passed via --pretrained_ckpt).
+#   dataset       pdbbind_egfr5cav_filtered_allatom8 (3,044 / 383 / 374 train / val / test; see ARCHIVE.md).
+#   batch_size    128 global (32 per device across 4 devices).
+# Launch from the repository root: scripts/train_finetune_egfr5cav.sh
+result_dir: results/finetune_egfr5cav
+report_dir: $(result_dir)/finetune_consistency_model
+tmp_dir: $(result_dir)/tmp
+seed: 42
+devices: 4
+batch_size: 128
+max_steps: 12000
+num_workers: 8
+final_timesteps: 100
+check_val_every_n_epoch: 1
+checkpoint_every_n_epochs: 10
+
+model_config:
+  data_dir: data/processed
+  dataset_name: pdbbind_egfr5cav_filtered_allatom8
+  condition_on_fg: false
+  lr: 0.0002
+  num_layers: 6
+  joint_features: 128
+  hidden_features: 256
+  ligand_features: 10
+  protein_features: 10
+  edge_cutoff: [null, 5, 5]
+  attention: false
+
+lit_cm_config:
+  initial_ema_decay_rate: 0.95
+  student_model_ema_decay_rate: 0.999943
+  betas: [0.9, 0.995]
+  sigma_min: 0.002
+  sigma_max: 80.0
+  rho: 7.0
+  sigma_data: 0.5
+  initial_timesteps: 10
+  lr_patience: 100
+  lr_cooldown: 100
+  eval_sampling_steps: 10
+  eval_max_batches: 2
+  analyse_every_n_epochs: 0
+  track_chemotype: false
+  dist_loss_weight: 0.0
+  dist_tau: 2.0
+  dist_loss_mode: symmetric
+  use_ict: true
+  huber_c: 0.1
+  p_mean: -1.1
+  p_std: 2.0
+  predict_bonds: true
+  num_bond_classes: 5
+  bond_loss_weight: 0.1
+  bond_none_weight: 0.2
+  bond_input: false
+  bond_sigma_beta: 1.0
+  bond_consistency_weight: 1.0
+  clash_loss_weight: 0.0
+  clash_scale: 0.75
+  allatom_pocket_store: ''

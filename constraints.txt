@@ -1,0 +1,59 @@
+# bondhopp — pip constraints (the numpy guard)
+#
+# USE THIS ON EVERY INSTALL INTO THE bondhopp ENV:
+#
+#     conda run -n bondhopp python -m pip install -c constraints.txt <package>
+#
+# A constraints file does NOT install anything. It only says: "if pip decides to
+# install or upgrade one of these, it must stay inside this range." That is exactly
+# the guard this env needs.
+#
+# ---------------------------------------------------------------------------
+# WHY: this env is a numpy 1.x island, and it is under pressure.
+#
+# numpy 1.26.4 is load-bearing. scipy, pandas, and the compiled torch/PyG stack
+# here are all built against the numpy 1.x C ABI. Installing any package whose
+# wheel was built against numpy 2.x silently swaps in an incompatible binary and
+# the failure surfaces later as a nonsense runtime error, not an install error:
+#
+#     scipy   -> ValueError: All ufuncs must have type `numpy.ufunc`
+#     pandas  -> TypeError: Cannot convert numpy.ndarray to numpy.ndarray
+#
+# This happened on 2026-07-24: a plain `pip install seaborn` upgraded scipy to
+# 1.15.3 and pandas to 2.3.3, breaking gaussian_kde and DataFrame construction.
+# Nothing warned at install time; a figure script that had worked minutes earlier
+# started crashing. Repair took a full uninstall + directory cleanup + reinstall.
+#
+# The pressure is real and ongoing: `pip check` shows padel-pywrapper and
+# pymol-open-source both DECLARE numpy>=2.0 (they work fine at 1.26.4). Upgrading
+# either without this guard will take numpy to 2.x and break the env again.
+#
+# WHY NOT JUST MOVE TO numpy 2.x: the Blackwell (sm_120) torch 2.7.0+cu128 stack
+# and its PyG companion wheels (pyg-lib, torch-scatter/cluster/sparse) are pinned
+# builds. Moving numpy means revalidating that whole stack on the GPU. Not worth it
+# until something actually requires it.
+# ---------------------------------------------------------------------------
+
+# The lynchpin. Everything else here follows from it.
+numpy==1.26.4
+
+# Built against the numpy 1.x ABI — these are what actually broke. Pinned EXACTLY,
+# not as a `<` range, on purpose: these are the versions verified working on
+# 2026-07-24. An exact pin makes an incompatible request fail LOUDLY at install
+# time ("cannot install X because constraint") instead of quietly installing a
+# nearby version whose ABI nobody has checked. A range let scipy 1.14.1 through,
+# which was never validated clean in this env.
+scipy==1.12.0
+pandas==2.2.1
+
+# Blackwell (sm_120) stack: these exact builds are the only ones with working
+# kernels for this GPU. Never let a transitive dependency downgrade them.
+torch==2.7.0+cu128
+torchvision==0.22.0+cu128
+torchaudio==2.7.0+cu128
+
+# Matched to the torch build above; wrong pairings fail at import, not install.
+torch-geometric==2.5.2
+vina==1.2.7
+meeko==0.7.1
+gemmi==0.7.5
